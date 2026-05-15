@@ -1,0 +1,51 @@
+<idea-plugin>
+    <id>io.github.mobilebytelabs.kmpflavors.ide</id>
+    <name>KMP Product Flavors</name>
+    <vendor email="contact@mobilebytelabs.io" url="https://mobilebytelabs.io">MobileByteLabs</vendor>
+
+    <description><![CDATA[
+        <h3>KMP Product Flavors — IDE companion plugin</h3>
+        <p>
+            IDE companion for the <a href="https://github.com/MobileByteLabs/kmp-product-flavors">kmp-product-flavors</a>
+            Kotlin Multiplatform Gradle plugin. v0.1 features:
+        </p>
+        <ul>
+            <li><b>Project-view decoration</b> — per-flavor source-set folders get distinct icons + labels.</li>
+            <li><b>Variant-switcher status-bar widget</b> — one-click switching of the active variant.</li>
+            <li><b>Gradle-tool-window task grouping</b> — matrix-mode tasks collapse under a single group.</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.gradle</depends>
+    <depends>org.jetbrains.kotlin</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Phase 5A.1 — project-view decoration -->
+        <projectViewNodeDecorator
+            implementation="io.github.mobilebytelabs.kmpflavors.ide.projectview.FlavorSourceSetNodeDecorator"/>
+
+        <!-- Phase 5A.2 — variant-switcher status-bar widget -->
+        <statusBarWidgetFactory
+            id="kmpflavors.variantSwitcher"
+            implementation="io.github.mobilebytelabs.kmpflavors.ide.statusbar.VariantSwitcherWidgetFactory"
+            order="last"/>
+
+        <!-- Phase 5A.3 — Gradle-tool-window task grouping (via TaskExecutionView extension) -->
+        <postStartupActivity
+            implementation="io.github.mobilebytelabs.kmpflavors.ide.tasks.MatrixModeTaskGroupConfigurator"/>
+
+        <!-- Project services for variant resolution -->
+        <projectService
+            serviceImplementation="io.github.mobilebytelabs.kmpflavors.ide.services.KmpFlavorsProjectService"/>
+    </extensions>
+
+    <actions>
+        <action id="KmpFlavors.SwitchVariant"
+                class="io.github.mobilebytelabs.kmpflavors.ide.actions.SwitchVariantAction"
+                text="Switch KMP Flavor Variant"
+                description="Switch the active kmp-product-flavors variant via -PkmpFlavor">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

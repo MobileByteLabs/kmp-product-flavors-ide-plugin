@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+out/
+!gradle-wrapper.jar
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sensitive
+local.properties
+*.token
+intellij-publish-token
+
+# Generated
+src/main/resources/META-INF/plugin.xml.bak
