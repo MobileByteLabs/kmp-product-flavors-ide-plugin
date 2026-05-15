@@ -1,8 +1,8 @@
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 
 plugins {
-    kotlin("jvm") version "2.0.21"
-    id("org.jetbrains.intellij.platform") version "2.2.1"
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.intellij.platform)
 }
 
 group = "io.github.mobilebytelabs.kmpflavors.ide"
@@ -34,12 +34,13 @@ dependencies {
     }
 
     // v0.1 unit tests — pure JUnit, no IntelliJ harness required for the
-    // disk-scan heuristic tests in KmpFlavorsProjectServiceTest. The
-    // IntelliJ Platform plugin test framework (BasePlatformTestCase)
-    // is added later for component-integration tests (v0.2+).
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.2")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
+    // disk-scan heuristic tests in KmpFlavorsDiscoveryTest. The IntelliJ
+    // Platform plugin test framework (BasePlatformTestCase) is added later
+    // for component-integration tests (v0.2+). Versions live in
+    // gradle/libs.versions.toml — bump there to upgrade.
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.junit.jupiter.params)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 intellijPlatform {
