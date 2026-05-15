@@ -44,12 +44,12 @@ object VariantSwitchActionRouter {
 
         ExternalSystemUtil.runTask(
             settings,
-            com.intellij.openapi.externalSystem.model.task.ExternalSystemTaskExecutionInfo().id,
+            com.intellij.openapi.actionSystem.impl.SimpleDataContext.EMPTY_CONTEXT
+                .let { com.intellij.execution.executors.DefaultRunExecutor.EXECUTOR_ID },
             project,
             GradleConstants.SYSTEM_ID,
             null,
             ProgressExecutionMode.IN_BACKGROUND_ASYNC,
-            false,
         )
 
         ApplicationManager.getApplication().invokeLater {

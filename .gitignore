@@ -21,3 +21,6 @@ intellij-publish-token
 
 # Generated
 src/main/resources/META-INF/plugin.xml.bak
+
+# IntelliJ Platform Gradle Plugin local cache (resolved IDE artifact metadata)
+.intellijPlatform/

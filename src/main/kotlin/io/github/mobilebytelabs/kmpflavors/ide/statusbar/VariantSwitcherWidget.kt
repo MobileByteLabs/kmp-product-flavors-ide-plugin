@@ -66,12 +66,11 @@ class VariantSwitcherWidget(project: Project) :
                 }
             })
         }
-        return com.intellij.openapi.actionSystem.impl.ActionGroupUtil.createListPopup(
+        return com.intellij.openapi.ui.popup.JBPopupFactory.getInstance().createActionGroupPopup(
             "Switch KMP Flavor Variant",
             group,
-            null,
-            { true },
-            -1,
+            com.intellij.openapi.actionSystem.impl.SimpleDataContext.getProjectContext(project),
+            com.intellij.openapi.ui.popup.JBPopupFactory.ActionSelectionAid.SPEEDSEARCH,
             true,
         )
     }
