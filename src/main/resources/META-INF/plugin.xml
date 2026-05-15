@@ -35,6 +35,16 @@
         <postStartupActivity
             implementation="io.github.mobilebytelabs.kmpflavors.ide.tasks.MatrixModeTaskGroupConfigurator"/>
 
+        <!-- v0.2 — per-variant gutter icons -->
+        <codeInsight.lineMarkerProvider
+            language="kotlin"
+            implementationClass="io.github.mobilebytelabs.kmpflavors.ide.markers.VariantGutterIconProvider"/>
+
+        <!-- v0.2 — variant-aware Refactor → Rename -->
+        <renamePsiElementProcessor
+            implementation="io.github.mobilebytelabs.kmpflavors.ide.refactor.FlavorRenameProcessor"
+            order="first"/>
+
         <!-- Project services for variant resolution -->
         <projectService
             serviceImplementation="io.github.mobilebytelabs.kmpflavors.ide.services.KmpFlavorsProjectService"/>
