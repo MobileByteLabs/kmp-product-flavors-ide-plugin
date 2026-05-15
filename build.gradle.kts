@@ -32,6 +32,14 @@ dependencies {
         zipSigner()
         instrumentationTools()
     }
+
+    // v0.1 unit tests — pure JUnit, no IntelliJ harness required for the
+    // disk-scan heuristic tests in KmpFlavorsProjectServiceTest. The
+    // IntelliJ Platform plugin test framework (BasePlatformTestCase)
+    // is added later for component-integration tests (v0.2+).
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
 }
 
 intellijPlatform {
